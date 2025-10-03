@@ -4,6 +4,9 @@ use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
 use App\Livewire\Users\Table;
+use App\Livewire\PostsTable;
+
+
 use Illuminate\Support\Facades\Route;
 
 
@@ -12,6 +15,8 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('users', Table::class)->name('users');
+
+Route::get('/posts', PostsTable::class)->name('posts');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
